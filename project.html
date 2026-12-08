@@ -1,100 +1,73 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SeedMaster</title>
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            background: #0b0f19;
-            color: white;
-            font-family: Arial, sans-serif;
-            text-align: center;
-        }
-        header {
-            padding: 25px;
-            background: #151b2b;
-            border-bottom: 1px solid #303b50;
-        }
-        h1 { color: #a78bfa; }
-        main {
-            max-width: 600px;
-            margin: 50px auto;
-            padding: 25px;
-            background: #151b2b;
-            border-radius: 15px;
-        }
-        input, select, button {
-            width: 100%;
-            padding: 14px;
-            margin: 10px 0;
-            border-radius: 8px;
-            border: 1px solid #39445b;
-            font-size: 16px;
-        }
-        input, select {
-            background: #0b0f19;
-            color: white;
-        }
-        button {
-            background: #8b5cf6;
-            color: white;
-            border: none;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        button:hover { background: #7040d8; }
-        #result { color: #a78bfa; margin-top: 20px; }
-    </style>
+    <meta name="theme-color" content="#0b0f19">
+    <title>SeedMaster - Minecraft Seed Finder</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-    <h1>🌍 SeedMaster</h1>
-    <p>The Ultimate Minecraft Seed Explorer</p>
+<header class="header">
+    <div class="logo">🌍 SeedMaster</div>
+    <button id="languageBtn">English</button>
 </header>
 
-<main>
-    <h2>اختبر عالمك</h2>
-    <input id="seed" type="text" placeholder="أدخل رقم Seed">
+<main class="container">
 
-    <select id="edition">
-        <option value="bedrock">Minecraft Bedrock</option>
-        <option value="java">Minecraft Java</option>
-    </select>
+    <section class="hero">
+        <h1 id="title">اكتشف أسرار عالمك</h1>
+        <p id="subtitle">
+            ابحث عن القرى والمنشآت والمناطق الحيوية باستخدام Seed.
+        </p>
+    </section>
 
-    <select id="version">
-        <option value="1.26">1.26</option>
-        <option value="1.21">1.21</option>
-    </select>
+    <section class="search-box">
 
-    <button onclick="testSeed()">اختبار العالم</button>
+        <label id="seedLabel">رقم العالم (Seed)</label>
+        <input
+            type="text"
+            id="seed"
+            placeholder="أدخل رقم Seed هنا"
+        >
 
-    <div id="result"></div>
+        <label id="editionLabel">إصدار اللعبة</label>
+        <select id="edition">
+            <option value="bedrock">Minecraft Bedrock</option>
+            <option value="java">Minecraft Java</option>
+        </select>
+
+        <label id="versionLabel">نسخة اللعبة</label>
+        <select id="version">
+            <option value="">اختر الإصدار</option>
+        </select>
+
+        <button id="searchBtn">
+            🔍 ابحث عن المواقع
+        </button>
+
+        <p id="status"></p>
+    </section>
+
+    <section class="results">
+        <h2 id="resultsTitle">نتائج البحث</h2>
+        <div id="resultsList">
+            <p id="emptyMessage">
+                أدخل Seed وابدأ البحث عن المواقع المهمة.
+            </p>
+        </div>
+    </section>
+
 </main>
 
-<script>
-function testSeed() {
-    const seed = document.getElementById("seed").value.trim();
-    const edition = document.getElementById("edition").value;
-    const version = document.getElementById("version").value;
+<footer>
+    <p>SeedMaster © 2026</p>
+    <p>Minecraft Java & Bedrock Seed Explorer</p>
+</footer>
 
-    if (!seed) {
-        document.getElementById("result").textContent =
-            "يرجى إدخال Seed أولاً!";
-        return;
-    }
-
-    document.getElementById("result").textContent =
-        "تم إدخال Seed: " + seed +
-        " | الإصدار: " + version +
-        " | النسخة: " + edition +
-        " — واجهة الاختبار جاهزة.";
-}
-</script>
+<script src="engine.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
